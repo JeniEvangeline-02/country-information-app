@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore the World — Country Information App</title>
+  <meta name="description" content="Explore countries around the world with search, region filters, sorting, and detailed profiles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Stylish Midnight Navy Header -->
+  <header class="hero">
+    <div class="hero-glow hero-glow--left" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--right" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M2.5 12h19"></path>
+            <path d="M12 2.5a14.5 14.5 0 0 1 0 19"></path>
+            <path d="M12 2.5a14.5 14.5 0 0 0 0 19"></path>
+          </svg>
+        </div>
+        <span class="brand-eyebrow">Global Atlas Dashboard</span>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">Explore the World</h1>
+          <p class="hero-subtitle">
+            Discover essential insights on nations, capitals, populations, currencies, and cultures across every continent.
+          </p>
+        </div>
+
+        <div class="hero-stats" aria-label="Dashboard statistics">
+          <div class="stat-pill">
+            <span class="stat-value" id="statCount">—</span>
+            <span class="stat-label">Countries Shown</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statPopulation">—</span>
+            <span class="stat-label">Combined Pop.</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="statRegions">6</span>
+            <span class="stat-label">Regions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+    <!-- Floating Controls Card -->
+    <section class="controls-card" aria-label="Search, filter, and sort controls">
+      <div class="controls-top">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search countries by name..."
+            autocomplete="off"
+            aria-label="Search countries by name"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="select-group">
+          <div class="select-wrap">
+            <label for="regionSelect" class="sr-only">Filter by region</label>
+            <select id="regionSelect" class="control-select" aria-label="Filter by region">
+              <option value="All">All Regions</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="Africa">Africa</option>
+              <option value="North America">North America</option>
+              <option value="South America">South America</option>
+              <option value="Oceania">Oceania</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+
+          <div class="select-wrap">
+            <label for="sortSelect" class="sr-only">Sort countries</label>
+            <select id="sortSelect" class="control-select" aria-label="Sort countries">
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="name-desc">Name (Z → A)</option>
+              <option value="pop-desc">Population (High → Low)</option>
+              <option value="pop-asc">Population (Low → High)</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+
+          <button type="button" id="resetBtn" class="btn-reset" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Region Filter Pills -->
+      <div class="region-chips" role="tablist" aria-label="Quick region filters">
+        <button type="button" class="chip active" data-region="All" role="tab" aria-selected="true">All</button>
+        <button type="button" class="chip" data-region="Asia" role="tab" aria-selected="false">Asia</button>
+        <button type="button" class="chip" data-region="Europe" role="tab" aria-selected="false">Europe</button>
+        <button type="button" class="chip" data-region="Africa" role="tab" aria-selected="false">Africa</button>
+        <button type="button" class="chip" data-region="North America" role="tab" aria-selected="false">North America</button>
+        <button type="button" class="chip" data-region="South America" role="tab" aria-selected="false">South America</button>
+        <button type="button" class="chip" data-region="Oceania" role="tab" aria-selected="false">Oceania</button>
+      </div>
+    </section>
+
+    <!-- Status / Fallback Notice Banner -->
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite" hidden>
+      <div class="status-banner__content">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <path d="M12 8v4"></path>
+          <path d="M12 16h.01"></path>
+        </svg>
+        <span id="statusBannerText"></span>
+      </div>
+      <button type="button" id="retryBtn" class="btn-retry">Retry Live API</button>
+    </div>
+
+    <!-- Results Meta Bar -->
+    <div class="results-bar">
+      <p id="resultsSummary" class="results-summary">Loading countries…</p>
+      <span id="dataSourceBadge" class="source-badge" hidden>
+        <span class="source-dot"></span>
+        <span id="dataSourceText">Live Data</span>
+      </span>
+    </div>
+
+    <!-- Loading Skeleton Grid -->
+    <section id="loadingState" class="country-grid" aria-label="Loading countries" aria-busy="true">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Country Cards Grid -->
+    <section id="countryGrid" class="country-grid" aria-label="Countries list" hidden></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+          <path d="M8.5 11h5"></path>
+        </svg>
+      </div>
+      <h2 class="empty-title">No countries found</h2>
+      <p class="empty-message" id="emptyMessage">
+        We couldn't find any countries matching your current search or region filter. Try another name or reset your filters.
+      </p>
+      <button type="button" id="emptyResetBtn" class="btn-primary">Clear all filters</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Built with the <strong>REST Countries API</strong> · Country Information App</p>
+      <p class="footer-note">Click any country card to view complete details</p>
+    </div>
+  </footer>
+
+  <!-- Country Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalCountryName" hidden>
+    <div class="modal-dialog" role="document">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close country details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-flag-wrap">
+          <img id="modalFlag" class="modal-flag" src="" alt="" />
+        </div>
+        <div class="modal-title-group">
+          <div class="modal-badges">
+            <span id="modalRegionBadge" class="badge badge--lavender"></span>
+            <span id="modalCodeBadge" class="badge badge--navy-soft"></span>
+          </div>
+          <h2 id="modalCountryName" class="modal-title"></h2>
+          <p id="modalOfficialName" class="modal-subtitle"></p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Capital</span>
+            <span id="modalCapital" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Population</span>
+            <span id="modalPopulation" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Region</span>
+            <span id="modalRegion" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Subregion</span>
+            <span id="modalSubregion" class="detail-value"></span>
+          </div>
+          <div class="detail-item detail-item--full">
+            <span class="detail-label">Currency</span>
+            <span id="modalCurrency" class="detail-value"></span>
+          </div>
+          <div class="detail-item detail-item--full">
+            <span class="detail-label">Languages</span>
+            <div id="modalLanguages" class="tag-list"></div>
+          </div>
+          <div class="detail-item detail-item--full">
+            <span class="detail-label">Time Zones</span>
+            <div id="modalTimezones" class="tag-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
